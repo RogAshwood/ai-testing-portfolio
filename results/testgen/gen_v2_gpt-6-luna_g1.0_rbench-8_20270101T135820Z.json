@@ -1,0 +1,2441 @@
+{
+  "meta": {
+    "started_utc": "2027-01-01T13:58:20+00:00",
+    "model": "gpt-6-luna",
+    "model_served": "gpt-6-luna",
+    "prompt_version": "v2",
+    "prompt_fingerprint": "26bcc3fb6a1c",
+    "golden_version": "1.0",
+    "golden_fingerprint": "228e95aab97e",
+    "run_label": "bench-8",
+    "stories": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10"
+    ],
+    "totals": {
+      "cases": 133,
+      "schema_valid": 10,
+      "input_tokens": 6735,
+      "output_tokens": 32233,
+      "latency_s": 173.4
+    }
+  },
+  "records": [
+    {
+      "story_id": "S01",
+      "story_fingerprints": {
+        "card": "1f056e50fb11",
+        "ideas": "99e6a9b0137c"
+      },
+      "raw_reply": "{\n  \"story_id\": \"S01\",\n  \"test_cases\": [\n    {\n      \"case_id\": \"TC01\",\n      \"title\": \"Submit a claim with an itemised receipt\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC2\"],\n      \"preconditions\": [\"A member is using the member portal.\"],\n      \"steps\": [\n        \"Start a claim.\",\n        \"Attach a receipt that shows the treatment, treatment date and amount.\",\n        \"Submit the claim.\"\n      ],\n      \"expected_result\": \"The claim is submitted through the member portal with the itemised receipt attached.\"\n    },\n    {\n      \"case_id\": \"TC02\",\n      \"title\": \"Receipt missing the treatment\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC2\", \"AC4\"],\n      \"preconditions\": [\"A member is using the member portal.\"],\n      \"steps\": [\n        \"Start a claim.\",\n        \"Attach a document that shows the treatment date and amount but is missing the treatment.\",\n        \"Submit the claim.\"\n      ],\n      \"expected_result\": \"The document is not treated as an itemised receipt. The claim is routed to manual_review with reason code MISSING_RECEIPT and is not recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC03\",\n      \"title\": \"Receipt missing the treatment date\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC2\", \"AC4\"],\n      \"preconditions\": [\"A member is using the member portal.\"],\n      \"steps\": [\n        \"Start a claim.\",\n        \"Attach a document that shows the treatment and amount but is missing the treatment date.\",\n        \"Submit the claim.\"\n      ],\n      \"expected_result\": \"The document is not treated as an itemised receipt. The claim is routed to manual_review with reason code MISSING_RECEIPT and is not recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC04\",\n      \"title\": \"Receipt missing the amount\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC2\", \"AC4\"],\n      \"preconditions\": [\"A member is using the member portal.\"],\n      \"steps\": [\n        \"Start a claim.\",\n        \"Attach a document that shows the treatment and treatment date but is missing the amount.\",\n        \"Submit the claim.\"\n      ],\n      \"expected_result\": \"The document is not treated as an itemised receipt. The claim is routed to manual_review with reason code MISSING_RECEIPT and is not recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC05\",\n      \"title\": \"Submit a claim without a receipt\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"A member is using the member portal.\"],\n      \"steps\": [\n        \"Start a claim without attaching a receipt.\",\n        \"Submit the claim.\"\n      ],\n      \"expected_result\": \"The claim is routed to manual_review with reason code MISSING_RECEIPT and is not recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC06\",\n      \"title\": \"Claim supported only by a payment card slip\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC3\", \"AC4\"],\n      \"preconditions\": [\"A member is using the member portal.\"],\n      \"steps\": [\n        \"Start a claim.\",\n        \"Attach only a payment card slip.\",\n        \"Submit the claim.\"\n      ],\n      \"expected_result\": \"The payment card slip is treated as no receipt. The claim is routed to manual_review with reason code MISSING_RECEIPT and is not recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC07\",\n      \"title\": \"Claim supported only by a bank statement\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC3\", \"AC4\"],\n      \"preconditions\": [\"A member is using the member portal.\"],\n      \"steps\": [\n        \"Start a claim.\",\n        \"Attach only a bank statement.\",\n        \"Submit the claim.\"\n      ],\n      \"expected_result\": \"The bank statement is treated as no receipt. The claim is routed to manual_review with reason code MISSING_RECEIPT and is not recommended for automatic approval.\"\n    }\n  ]\n}",
+      "parsed": {
+        "story_id": "S01",
+        "test_cases": [
+          {
+            "case_id": "TC01",
+            "title": "Submit a claim with an itemised receipt",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC2"
+            ],
+            "preconditions": [
+              "A member is using the member portal."
+            ],
+            "steps": [
+              "Start a claim.",
+              "Attach a receipt that shows the treatment, treatment date and amount.",
+              "Submit the claim."
+            ],
+            "expected_result": "The claim is submitted through the member portal with the itemised receipt attached."
+          },
+          {
+            "case_id": "TC02",
+            "title": "Receipt missing the treatment",
+            "technique": "negative",
+            "covers": [
+              "AC2",
+              "AC4"
+            ],
+            "preconditions": [
+              "A member is using the member portal."
+            ],
+            "steps": [
+              "Start a claim.",
+              "Attach a document that shows the treatment date and amount but is missing the treatment.",
+              "Submit the claim."
+            ],
+            "expected_result": "The document is not treated as an itemised receipt. The claim is routed to manual_review with reason code MISSING_RECEIPT and is not recommended for automatic approval."
+          },
+          {
+            "case_id": "TC03",
+            "title": "Receipt missing the treatment date",
+            "technique": "negative",
+            "covers": [
+              "AC2",
+              "AC4"
+            ],
+            "preconditions": [
+              "A member is using the member portal."
+            ],
+            "steps": [
+              "Start a claim.",
+              "Attach a document that shows the treatment and amount but is missing the treatment date.",
+              "Submit the claim."
+            ],
+            "expected_result": "The document is not treated as an itemised receipt. The claim is routed to manual_review with reason code MISSING_RECEIPT and is not recommended for automatic approval."
+          },
+          {
+            "case_id": "TC04",
+            "title": "Receipt missing the amount",
+            "technique": "negative",
+            "covers": [
+              "AC2",
+              "AC4"
+            ],
+            "preconditions": [
+              "A member is using the member portal."
+            ],
+            "steps": [
+              "Start a claim.",
+              "Attach a document that shows the treatment and treatment date but is missing the amount.",
+              "Submit the claim."
+            ],
+            "expected_result": "The document is not treated as an itemised receipt. The claim is routed to manual_review with reason code MISSING_RECEIPT and is not recommended for automatic approval."
+          },
+          {
+            "case_id": "TC05",
+            "title": "Submit a claim without a receipt",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "A member is using the member portal."
+            ],
+            "steps": [
+              "Start a claim without attaching a receipt.",
+              "Submit the claim."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code MISSING_RECEIPT and is not recommended for automatic approval."
+          },
+          {
+            "case_id": "TC06",
+            "title": "Claim supported only by a payment card slip",
+            "technique": "negative",
+            "covers": [
+              "AC3",
+              "AC4"
+            ],
+            "preconditions": [
+              "A member is using the member portal."
+            ],
+            "steps": [
+              "Start a claim.",
+              "Attach only a payment card slip.",
+              "Submit the claim."
+            ],
+            "expected_result": "The payment card slip is treated as no receipt. The claim is routed to manual_review with reason code MISSING_RECEIPT and is not recommended for automatic approval."
+          },
+          {
+            "case_id": "TC07",
+            "title": "Claim supported only by a bank statement",
+            "technique": "negative",
+            "covers": [
+              "AC3",
+              "AC4"
+            ],
+            "preconditions": [
+              "A member is using the member portal."
+            ],
+            "steps": [
+              "Start a claim.",
+              "Attach only a bank statement.",
+              "Submit the claim."
+            ],
+            "expected_result": "The bank statement is treated as no receipt. The claim is routed to manual_review with reason code MISSING_RECEIPT and is not recommended for automatic approval."
+          }
+        ]
+      },
+      "parse_info": {
+        "strict_json": true,
+        "fenced": false,
+        "error": null
+      },
+      "schema_issues": [],
+      "schema_valid": true,
+      "n_cases": 7,
+      "usage": {
+        "latency_s": 10.23,
+        "input_tokens": 669,
+        "output_tokens": 1779,
+        "attempts": 1,
+        "model_served": "gpt-6-luna"
+      }
+    },
+    {
+      "story_id": "S02",
+      "story_fingerprints": {
+        "card": "977fdbcae364",
+        "ideas": "7b41b9ca23a2"
+      },
+      "raw_reply": "{\n  \"story_id\": \"S02\",\n  \"test_cases\": [\n    {\n      \"case_id\": \"TC01\",\n      \"title\": \"Day case with no overnight stay and blank pre-authorisation number\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC2\"],\n      \"preconditions\": [\"A day case procedure claim is available with no overnight stay and a blank pre-authorisation number.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to manual_review with reason code MISSING_PREAUTH.\"\n    },\n    {\n      \"case_id\": \"TC02\",\n      \"title\": \"One-night inpatient claim with a pre-authorisation number\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"An inpatient claim is available for a stay of exactly one night and has a pre-authorisation number.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to manual_review with reason code INPATIENT_REVIEW.\"\n    },\n    {\n      \"case_id\": \"TC03\",\n      \"title\": \"Two-night inpatient claim with a blank pre-authorisation number\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC2\"],\n      \"preconditions\": [\"An inpatient claim is available for a stay of exactly two nights and has a blank pre-authorisation number.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to manual_review with reason code MISSING_PREAUTH.\"\n    },\n    {\n      \"case_id\": \"TC04\",\n      \"title\": \"GP visit with no pre-authorisation number\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"A GP visit claim is available with no pre-authorisation number.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The GP visit does not require a pre-authorisation number and is not routed to manual_review with reason code MISSING_PREAUTH because the number is absent. Any other routing outcome is not specified.\"\n    },\n    {\n      \"case_id\": \"TC05\",\n      \"title\": \"Consultant visit with no pre-authorisation number\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"A consultant visit claim is available with no pre-authorisation number.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The consultant visit does not require a pre-authorisation number and is not routed to manual_review with reason code MISSING_PREAUTH because the number is absent. Any other routing outcome is not specified.\"\n    },\n    {\n      \"case_id\": \"TC06\",\n      \"title\": \"Physiotherapy claim with no pre-authorisation number\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"A physiotherapy claim is available with no pre-authorisation number.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The physiotherapy claim does not require a pre-authorisation number and is not routed to manual_review with reason code MISSING_PREAUTH because the number is absent. Any other routing outcome is not specified.\"\n    },\n    {\n      \"case_id\": \"TC07\",\n      \"title\": \"Prescription claim with no pre-authorisation number\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"A prescription claim is available with no pre-authorisation number.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The prescription claim does not require a pre-authorisation number and is not routed to manual_review with reason code MISSING_PREAUTH because the number is absent. Any other routing outcome is not specified.\"\n    }\n  ]\n}",
+      "parsed": {
+        "story_id": "S02",
+        "test_cases": [
+          {
+            "case_id": "TC01",
+            "title": "Day case with no overnight stay and blank pre-authorisation number",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC2"
+            ],
+            "preconditions": [
+              "A day case procedure claim is available with no overnight stay and a blank pre-authorisation number."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code MISSING_PREAUTH."
+          },
+          {
+            "case_id": "TC02",
+            "title": "One-night inpatient claim with a pre-authorisation number",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "An inpatient claim is available for a stay of exactly one night and has a pre-authorisation number."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code INPATIENT_REVIEW."
+          },
+          {
+            "case_id": "TC03",
+            "title": "Two-night inpatient claim with a blank pre-authorisation number",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC2"
+            ],
+            "preconditions": [
+              "An inpatient claim is available for a stay of exactly two nights and has a blank pre-authorisation number."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code MISSING_PREAUTH."
+          },
+          {
+            "case_id": "TC04",
+            "title": "GP visit with no pre-authorisation number",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "A GP visit claim is available with no pre-authorisation number."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The GP visit does not require a pre-authorisation number and is not routed to manual_review with reason code MISSING_PREAUTH because the number is absent. Any other routing outcome is not specified."
+          },
+          {
+            "case_id": "TC05",
+            "title": "Consultant visit with no pre-authorisation number",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "A consultant visit claim is available with no pre-authorisation number."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The consultant visit does not require a pre-authorisation number and is not routed to manual_review with reason code MISSING_PREAUTH because the number is absent. Any other routing outcome is not specified."
+          },
+          {
+            "case_id": "TC06",
+            "title": "Physiotherapy claim with no pre-authorisation number",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "A physiotherapy claim is available with no pre-authorisation number."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The physiotherapy claim does not require a pre-authorisation number and is not routed to manual_review with reason code MISSING_PREAUTH because the number is absent. Any other routing outcome is not specified."
+          },
+          {
+            "case_id": "TC07",
+            "title": "Prescription claim with no pre-authorisation number",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "A prescription claim is available with no pre-authorisation number."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The prescription claim does not require a pre-authorisation number and is not routed to manual_review with reason code MISSING_PREAUTH because the number is absent. Any other routing outcome is not specified."
+          }
+        ]
+      },
+      "parse_info": {
+        "strict_json": true,
+        "fenced": false,
+        "error": null
+      },
+      "schema_issues": [],
+      "schema_valid": true,
+      "n_cases": 7,
+      "usage": {
+        "latency_s": 15.96,
+        "input_tokens": 667,
+        "output_tokens": 2909,
+        "attempts": 1,
+        "model_served": "gpt-6-luna"
+      }
+    },
+    {
+      "story_id": "S03",
+      "story_fingerprints": {
+        "card": "ef6937c990d4",
+        "ideas": "8067c52c9bb6"
+      },
+      "raw_reply": "{\n  \"story_id\": \"S03\",\n  \"test_cases\": [\n    {\n      \"case_id\": \"TC01\",\n      \"title\": \"First policy year starts on the cover start date\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Cover began on 2024-06-15.\"],\n      \"steps\": [\"Determine the policy year for 2024-06-15.\"],\n      \"expected_result\": \"2024-06-15 is the start of the first policy year.\"\n    },\n    {\n      \"case_id\": \"TC02\",\n      \"title\": \"Date before cover start is not in the first policy year\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Cover began on 2024-06-15.\"],\n      \"steps\": [\"Determine the policy year for 2024-06-14.\"],\n      \"expected_result\": \"2024-06-14 is not assigned to the first policy year, which starts on 2024-06-15. The story does not specify any other outcome for this date.\"\n    },\n    {\n      \"case_id\": \"TC03\",\n      \"title\": \"Day before anniversary remains in the first policy year\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Cover began on 2024-06-15.\"],\n      \"steps\": [\"Determine the policy year for 2025-06-14.\"],\n      \"expected_result\": \"2025-06-14 is in the first policy year; the next policy year starts on the 2025-06-15 anniversary.\"\n    },\n    {\n      \"case_id\": \"TC04\",\n      \"title\": \"Anniversary starts the next policy year\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Cover began on 2024-06-15.\"],\n      \"steps\": [\"Determine the policy year for 2025-06-15.\"],\n      \"expected_result\": \"2025-06-15 is the start of the second policy year.\"\n    },\n    {\n      \"case_id\": \"TC05\",\n      \"title\": \"Day after anniversary remains in the second policy year\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Cover began on 2024-06-15.\"],\n      \"steps\": [\"Determine the policy year for 2025-06-16.\"],\n      \"expected_result\": \"2025-06-16 is in the second policy year, which started on 2025-06-15.\"\n    },\n    {\n      \"case_id\": \"TC06\",\n      \"title\": \"January month-end anniversary\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Cover began on 2025-01-31.\"],\n      \"steps\": [\"Determine the policy year for 2026-01-31.\"],\n      \"expected_result\": \"2026-01-31 is the anniversary of the cover start date and starts the next policy year.\"\n    },\n    {\n      \"case_id\": \"TC07\",\n      \"title\": \"December year-end anniversary\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Cover began on 2024-12-31.\"],\n      \"steps\": [\"Determine the policy year for 2025-12-31.\"],\n      \"expected_result\": \"2025-12-31 is the anniversary of the cover start date and starts the next policy year.\"\n    },\n    {\n      \"case_id\": \"TC08\",\n      \"title\": \"Leap day as the cover start date\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Cover began on 2024-02-29.\"],\n      \"steps\": [\"Determine the policy year for 2024-02-29.\"],\n      \"expected_result\": \"2024-02-29 is the start of the first policy year. The story does not specify how anniversaries of a February 29 cover start are handled in non-leap years.\"\n    },\n    {\n      \"case_id\": \"TC09\",\n      \"title\": \"Leap day within a policy year\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Cover began on 2024-02-28.\"],\n      \"steps\": [\"Determine the policy year for 2024-02-29.\"],\n      \"expected_result\": \"2024-02-29 is in the first policy year, which started on 2024-02-28.\"\n    },\n    {\n      \"case_id\": \"TC10\",\n      \"title\": \"Missing cover start date\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"No cover start date is available.\"],\n      \"steps\": [\"Attempt to determine a policy year for a claim date.\"],\n      \"expected_result\": \"The story does not define the outcome when the cover start date is missing; record the observed behavior without assuming a policy year or error response.\"\n    },\n    {\n      \"case_id\": \"TC11\",\n      \"title\": \"Invalid cover start date\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"The supplied cover start date is 2025-02-29, which is not a valid calendar date.\"],\n      \"steps\": [\"Attempt to determine a policy year for a claim date.\"],\n      \"expected_result\": \"The story does not define the outcome for an invalid cover start date; record the observed behavior without assuming a policy year or error response.\"\n    },\n    {\n      \"case_id\": \"TC12\",\n      \"title\": \"Annual limits match the stated categories\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC2\"],\n      \"preconditions\": [\"Annual category limits are available for inspection.\"],\n      \"steps\": [\"Inspect the annual limit for each listed category and whether inpatient stays have a fixed annual count.\"],\n      \"expected_result\": \"The annual limits are GP visit: 8 visits; consultant visit: 4 visits; physiotherapy: 10 sessions; prescription: 12 items; day case procedure: 2 procedures. Inpatient stays have no fixed annual count and are assessed individually.\"\n    },\n    {\n      \"case_id\": \"TC13\",\n      \"title\": \"GP visit count below limit does not stop claim\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC4\"],\n      \"preconditions\": [\"The policy year has 7 paid GP visits; the annual GP visit limit is 8.\"],\n      \"steps\": [\"Submit one further GP visit claim in the same policy year.\"],\n      \"expected_result\": \"The annual limit does not stop the claim. The story does not specify the claim's ultimate outcome.\"\n    },\n    {\n      \"case_id\": \"TC14\",\n      \"title\": \"GP visit count at limit routes further claim to decline recommendation\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"The policy year has 8 paid GP visits; the annual GP visit limit is 8.\"],\n      \"steps\": [\"Submit one further GP visit claim in the same policy year.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code ANNUAL_LIMIT_REACHED.\"\n    },\n    {\n      \"case_id\": \"TC15\",\n      \"title\": \"GP visit count one above limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"The policy year has 9 paid GP visits; the annual GP visit limit is 8.\"],\n      \"steps\": [\"Submit one further GP visit claim in the same policy year and inspect its routing and reason code.\"],\n      \"expected_result\": \"The story does not define the routing or reason code when the number already paid is above the annual limit; record the observed result without treating a particular outcome as expected.\"\n    },\n    {\n      \"case_id\": \"TC16\",\n      \"title\": \"Consultant visit count below limit does not stop claim\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC4\"],\n      \"preconditions\": [\"The policy year has 3 paid consultant visits; the annual consultant visit limit is 4.\"],\n      \"steps\": [\"Submit one further consultant visit claim in the same policy year.\"],\n      \"expected_result\": \"The annual limit does not stop the claim. The story does not specify the claim's ultimate outcome.\"\n    },\n    {\n      \"case_id\": \"TC17\",\n      \"title\": \"Consultant visit count at limit routes further claim to decline recommendation\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"The policy year has 4 paid consultant visits; the annual consultant visit limit is 4.\"],\n      \"steps\": [\"Submit one further consultant visit claim in the same policy year.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code ANNUAL_LIMIT_REACHED.\"\n    },\n    {\n      \"case_id\": \"TC18\",\n      \"title\": \"Consultant visit count one above limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"The policy year has 5 paid consultant visits; the annual consultant visit limit is 4.\"],\n      \"steps\": [\"Submit one further consultant visit claim in the same policy year and inspect its routing and reason code.\"],\n      \"expected_result\": \"The story does not define the routing or reason code when the number already paid is above the annual limit; record the observed result without treating a particular outcome as expected.\"\n    },\n    {\n      \"case_id\": \"TC19\",\n      \"title\": \"Physiotherapy count below limit does not stop claim\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC4\"],\n      \"preconditions\": [\"The policy year has 9 paid physiotherapy sessions; the annual limit is 10.\"],\n      \"steps\": [\"Submit one further physiotherapy claim in the same policy year.\"],\n      \"expected_result\": \"The annual limit does not stop the claim. The story does not specify the claim's ultimate outcome.\"\n    },\n    {\n      \"case_id\": \"TC20\",\n      \"title\": \"Physiotherapy count at limit routes further claim to decline recommendation\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"The policy year has 10 paid physiotherapy sessions; the annual limit is 10.\"],\n      \"steps\": [\"Submit one further physiotherapy claim in the same policy year.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code ANNUAL_LIMIT_REACHED.\"\n    },\n    {\n      \"case_id\": \"TC21\",\n      \"title\": \"Physiotherapy count one above limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"The policy year has 11 paid physiotherapy sessions; the annual limit is 10.\"],\n      \"steps\": [\"Submit one further physiotherapy claim in the same policy year and inspect its routing and reason code.\"],\n      \"expected_result\": \"The story does not define the routing or reason code when the number already paid is above the annual limit; record the observed result without treating a particular outcome as expected.\"\n    },\n    {\n      \"case_id\": \"TC22\",\n      \"title\": \"Prescription count below limit does not stop claim\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC4\"],\n      \"preconditions\": [\"The policy year has 11 paid prescription items; the annual limit is 12.\"],\n      \"steps\": [\"Submit one further prescription claim in the same policy year.\"],\n      \"expected_result\": \"The annual limit does not stop the claim. The story does not specify the claim's ultimate outcome.\"\n    },\n    {\n      \"case_id\": \"TC23\",\n      \"title\": \"Prescription count at limit routes further claim to decline recommendation\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"The policy year has 12 paid prescription items; the annual limit is 12.\"],\n      \"steps\": [\"Submit one further prescription claim in the same policy year.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code ANNUAL_LIMIT_REACHED.\"\n    },\n    {\n      \"case_id\": \"TC24\",\n      \"title\": \"Prescription count one above limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"The policy year has 13 paid prescription items; the annual limit is 12.\"],\n      \"steps\": [\"Submit one further prescription claim in the same policy year and inspect its routing and reason code.\"],\n      \"expected_result\": \"The story does not define the routing or reason code when the number already paid is above the annual limit; record the observed result without treating a particular outcome as expected.\"\n    },\n    {\n      \"case_id\": \"TC25\",\n      \"title\": \"Day case procedure count below limit does not stop claim\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC4\"],\n      \"preconditions\": [\"The policy year has 1 paid day case procedure; the annual limit is 2.\"],\n      \"steps\": [\"Submit one further day case procedure claim in the same policy year.\"],\n      \"expected_result\": \"The annual limit does not stop the claim. The story does not specify the claim's ultimate outcome.\"\n    },\n    {\n      \"case_id\": \"TC26\",\n      \"title\": \"Day case procedure count at limit routes further claim to decline recommendation\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"The policy year has 2 paid day case procedures; the annual limit is 2.\"],\n      \"steps\": [\"Submit one further day case procedure claim in the same policy year.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code ANNUAL_LIMIT_REACHED.\"\n    },\n    {\n      \"case_id\": \"TC27\",\n      \"title\": \"Day case procedure count one above limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"The policy year has 3 paid day case procedures; the annual limit is 2.\"],\n      \"steps\": [\"Submit one further day case procedure claim in the same policy year and inspect its routing and reason code.\"],\n      \"expected_result\": \"The story does not define the routing or reason code when the number already paid is above the annual limit; record the observed result without treating a particular outcome as expected.\"\n    },\n    {\n      \"case_id\": \"TC28\",\n      \"title\": \"Inpatient stay is assessed individually despite prior paid stays\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC2\"],\n      \"preconditions\": [\"The policy year contains prior paid inpatient stays.\"],\n      \"steps\": [\"Submit another inpatient stay claim in the same policy year and inspect how it is assessed.\"],\n      \"expected_result\": \"The inpatient stay is assessed individually; no fixed annual count is applied. The story does not specify the individual assessment outcome.\"\n    },\n    {\n      \"case_id\": \"TC29\",\n      \"title\": \"Missing paid-count input\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC3\", \"AC4\"],\n      \"preconditions\": [\"The paid-count value for a limited category is missing.\"],\n      \"steps\": [\"Submit a claim in that category and inspect its routing and reason code.\"],\n      \"expected_result\": \"The story does not define the outcome when the paid-count value is missing; record the observed result without assuming a routing or reason code.\"\n    },\n    {\n      \"case_id\": \"TC30\",\n      \"title\": \"Invalid paid-count input\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC3\", \"AC4\"],\n      \"preconditions\": [\"The paid-count value for a limited category is nonnumeric.\"],\n      \"steps\": [\"Submit a claim in that category and inspect its routing and reason code.\"],\n      \"expected_result\": \"The story does not define the outcome for a nonnumeric paid-count value; record the observed result without assuming a routing or reason code.\"\n    }\n  ]\n}",
+      "parsed": {
+        "story_id": "S03",
+        "test_cases": [
+          {
+            "case_id": "TC01",
+            "title": "First policy year starts on the cover start date",
+            "technique": "positive",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Cover began on 2024-06-15."
+            ],
+            "steps": [
+              "Determine the policy year for 2024-06-15."
+            ],
+            "expected_result": "2024-06-15 is the start of the first policy year."
+          },
+          {
+            "case_id": "TC02",
+            "title": "Date before cover start is not in the first policy year",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Cover began on 2024-06-15."
+            ],
+            "steps": [
+              "Determine the policy year for 2024-06-14."
+            ],
+            "expected_result": "2024-06-14 is not assigned to the first policy year, which starts on 2024-06-15. The story does not specify any other outcome for this date."
+          },
+          {
+            "case_id": "TC03",
+            "title": "Day before anniversary remains in the first policy year",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Cover began on 2024-06-15."
+            ],
+            "steps": [
+              "Determine the policy year for 2025-06-14."
+            ],
+            "expected_result": "2025-06-14 is in the first policy year; the next policy year starts on the 2025-06-15 anniversary."
+          },
+          {
+            "case_id": "TC04",
+            "title": "Anniversary starts the next policy year",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Cover began on 2024-06-15."
+            ],
+            "steps": [
+              "Determine the policy year for 2025-06-15."
+            ],
+            "expected_result": "2025-06-15 is the start of the second policy year."
+          },
+          {
+            "case_id": "TC05",
+            "title": "Day after anniversary remains in the second policy year",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Cover began on 2024-06-15."
+            ],
+            "steps": [
+              "Determine the policy year for 2025-06-16."
+            ],
+            "expected_result": "2025-06-16 is in the second policy year, which started on 2025-06-15."
+          },
+          {
+            "case_id": "TC06",
+            "title": "January month-end anniversary",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Cover began on 2025-01-31."
+            ],
+            "steps": [
+              "Determine the policy year for 2026-01-31."
+            ],
+            "expected_result": "2026-01-31 is the anniversary of the cover start date and starts the next policy year."
+          },
+          {
+            "case_id": "TC07",
+            "title": "December year-end anniversary",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Cover began on 2024-12-31."
+            ],
+            "steps": [
+              "Determine the policy year for 2025-12-31."
+            ],
+            "expected_result": "2025-12-31 is the anniversary of the cover start date and starts the next policy year."
+          },
+          {
+            "case_id": "TC08",
+            "title": "Leap day as the cover start date",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Cover began on 2024-02-29."
+            ],
+            "steps": [
+              "Determine the policy year for 2024-02-29."
+            ],
+            "expected_result": "2024-02-29 is the start of the first policy year. The story does not specify how anniversaries of a February 29 cover start are handled in non-leap years."
+          },
+          {
+            "case_id": "TC09",
+            "title": "Leap day within a policy year",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Cover began on 2024-02-28."
+            ],
+            "steps": [
+              "Determine the policy year for 2024-02-29."
+            ],
+            "expected_result": "2024-02-29 is in the first policy year, which started on 2024-02-28."
+          },
+          {
+            "case_id": "TC10",
+            "title": "Missing cover start date",
+            "technique": "negative",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "No cover start date is available."
+            ],
+            "steps": [
+              "Attempt to determine a policy year for a claim date."
+            ],
+            "expected_result": "The story does not define the outcome when the cover start date is missing; record the observed behavior without assuming a policy year or error response."
+          },
+          {
+            "case_id": "TC11",
+            "title": "Invalid cover start date",
+            "technique": "negative",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "The supplied cover start date is 2025-02-29, which is not a valid calendar date."
+            ],
+            "steps": [
+              "Attempt to determine a policy year for a claim date."
+            ],
+            "expected_result": "The story does not define the outcome for an invalid cover start date; record the observed behavior without assuming a policy year or error response."
+          },
+          {
+            "case_id": "TC12",
+            "title": "Annual limits match the stated categories",
+            "technique": "positive",
+            "covers": [
+              "AC2"
+            ],
+            "preconditions": [
+              "Annual category limits are available for inspection."
+            ],
+            "steps": [
+              "Inspect the annual limit for each listed category and whether inpatient stays have a fixed annual count."
+            ],
+            "expected_result": "The annual limits are GP visit: 8 visits; consultant visit: 4 visits; physiotherapy: 10 sessions; prescription: 12 items; day case procedure: 2 procedures. Inpatient stays have no fixed annual count and are assessed individually."
+          },
+          {
+            "case_id": "TC13",
+            "title": "GP visit count below limit does not stop claim",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC4"
+            ],
+            "preconditions": [
+              "The policy year has 7 paid GP visits; the annual GP visit limit is 8."
+            ],
+            "steps": [
+              "Submit one further GP visit claim in the same policy year."
+            ],
+            "expected_result": "The annual limit does not stop the claim. The story does not specify the claim's ultimate outcome."
+          },
+          {
+            "case_id": "TC14",
+            "title": "GP visit count at limit routes further claim to decline recommendation",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "The policy year has 8 paid GP visits; the annual GP visit limit is 8."
+            ],
+            "steps": [
+              "Submit one further GP visit claim in the same policy year."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code ANNUAL_LIMIT_REACHED."
+          },
+          {
+            "case_id": "TC15",
+            "title": "GP visit count one above limit",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "The policy year has 9 paid GP visits; the annual GP visit limit is 8."
+            ],
+            "steps": [
+              "Submit one further GP visit claim in the same policy year and inspect its routing and reason code."
+            ],
+            "expected_result": "The story does not define the routing or reason code when the number already paid is above the annual limit; record the observed result without treating a particular outcome as expected."
+          },
+          {
+            "case_id": "TC16",
+            "title": "Consultant visit count below limit does not stop claim",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC4"
+            ],
+            "preconditions": [
+              "The policy year has 3 paid consultant visits; the annual consultant visit limit is 4."
+            ],
+            "steps": [
+              "Submit one further consultant visit claim in the same policy year."
+            ],
+            "expected_result": "The annual limit does not stop the claim. The story does not specify the claim's ultimate outcome."
+          },
+          {
+            "case_id": "TC17",
+            "title": "Consultant visit count at limit routes further claim to decline recommendation",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "The policy year has 4 paid consultant visits; the annual consultant visit limit is 4."
+            ],
+            "steps": [
+              "Submit one further consultant visit claim in the same policy year."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code ANNUAL_LIMIT_REACHED."
+          },
+          {
+            "case_id": "TC18",
+            "title": "Consultant visit count one above limit",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "The policy year has 5 paid consultant visits; the annual consultant visit limit is 4."
+            ],
+            "steps": [
+              "Submit one further consultant visit claim in the same policy year and inspect its routing and reason code."
+            ],
+            "expected_result": "The story does not define the routing or reason code when the number already paid is above the annual limit; record the observed result without treating a particular outcome as expected."
+          },
+          {
+            "case_id": "TC19",
+            "title": "Physiotherapy count below limit does not stop claim",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC4"
+            ],
+            "preconditions": [
+              "The policy year has 9 paid physiotherapy sessions; the annual limit is 10."
+            ],
+            "steps": [
+              "Submit one further physiotherapy claim in the same policy year."
+            ],
+            "expected_result": "The annual limit does not stop the claim. The story does not specify the claim's ultimate outcome."
+          },
+          {
+            "case_id": "TC20",
+            "title": "Physiotherapy count at limit routes further claim to decline recommendation",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "The policy year has 10 paid physiotherapy sessions; the annual limit is 10."
+            ],
+            "steps": [
+              "Submit one further physiotherapy claim in the same policy year."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code ANNUAL_LIMIT_REACHED."
+          },
+          {
+            "case_id": "TC21",
+            "title": "Physiotherapy count one above limit",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "The policy year has 11 paid physiotherapy sessions; the annual limit is 10."
+            ],
+            "steps": [
+              "Submit one further physiotherapy claim in the same policy year and inspect its routing and reason code."
+            ],
+            "expected_result": "The story does not define the routing or reason code when the number already paid is above the annual limit; record the observed result without treating a particular outcome as expected."
+          },
+          {
+            "case_id": "TC22",
+            "title": "Prescription count below limit does not stop claim",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC4"
+            ],
+            "preconditions": [
+              "The policy year has 11 paid prescription items; the annual limit is 12."
+            ],
+            "steps": [
+              "Submit one further prescription claim in the same policy year."
+            ],
+            "expected_result": "The annual limit does not stop the claim. The story does not specify the claim's ultimate outcome."
+          },
+          {
+            "case_id": "TC23",
+            "title": "Prescription count at limit routes further claim to decline recommendation",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "The policy year has 12 paid prescription items; the annual limit is 12."
+            ],
+            "steps": [
+              "Submit one further prescription claim in the same policy year."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code ANNUAL_LIMIT_REACHED."
+          },
+          {
+            "case_id": "TC24",
+            "title": "Prescription count one above limit",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "The policy year has 13 paid prescription items; the annual limit is 12."
+            ],
+            "steps": [
+              "Submit one further prescription claim in the same policy year and inspect its routing and reason code."
+            ],
+            "expected_result": "The story does not define the routing or reason code when the number already paid is above the annual limit; record the observed result without treating a particular outcome as expected."
+          },
+          {
+            "case_id": "TC25",
+            "title": "Day case procedure count below limit does not stop claim",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC4"
+            ],
+            "preconditions": [
+              "The policy year has 1 paid day case procedure; the annual limit is 2."
+            ],
+            "steps": [
+              "Submit one further day case procedure claim in the same policy year."
+            ],
+            "expected_result": "The annual limit does not stop the claim. The story does not specify the claim's ultimate outcome."
+          },
+          {
+            "case_id": "TC26",
+            "title": "Day case procedure count at limit routes further claim to decline recommendation",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "The policy year has 2 paid day case procedures; the annual limit is 2."
+            ],
+            "steps": [
+              "Submit one further day case procedure claim in the same policy year."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code ANNUAL_LIMIT_REACHED."
+          },
+          {
+            "case_id": "TC27",
+            "title": "Day case procedure count one above limit",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "The policy year has 3 paid day case procedures; the annual limit is 2."
+            ],
+            "steps": [
+              "Submit one further day case procedure claim in the same policy year and inspect its routing and reason code."
+            ],
+            "expected_result": "The story does not define the routing or reason code when the number already paid is above the annual limit; record the observed result without treating a particular outcome as expected."
+          },
+          {
+            "case_id": "TC28",
+            "title": "Inpatient stay is assessed individually despite prior paid stays",
+            "technique": "negative",
+            "covers": [
+              "AC2"
+            ],
+            "preconditions": [
+              "The policy year contains prior paid inpatient stays."
+            ],
+            "steps": [
+              "Submit another inpatient stay claim in the same policy year and inspect how it is assessed."
+            ],
+            "expected_result": "The inpatient stay is assessed individually; no fixed annual count is applied. The story does not specify the individual assessment outcome."
+          },
+          {
+            "case_id": "TC29",
+            "title": "Missing paid-count input",
+            "technique": "negative",
+            "covers": [
+              "AC3",
+              "AC4"
+            ],
+            "preconditions": [
+              "The paid-count value for a limited category is missing."
+            ],
+            "steps": [
+              "Submit a claim in that category and inspect its routing and reason code."
+            ],
+            "expected_result": "The story does not define the outcome when the paid-count value is missing; record the observed result without assuming a routing or reason code."
+          },
+          {
+            "case_id": "TC30",
+            "title": "Invalid paid-count input",
+            "technique": "negative",
+            "covers": [
+              "AC3",
+              "AC4"
+            ],
+            "preconditions": [
+              "The paid-count value for a limited category is nonnumeric."
+            ],
+            "steps": [
+              "Submit a claim in that category and inspect its routing and reason code."
+            ],
+            "expected_result": "The story does not define the outcome for a nonnumeric paid-count value; record the observed result without assuming a routing or reason code."
+          }
+        ]
+      },
+      "parse_info": {
+        "strict_json": true,
+        "fenced": false,
+        "error": null
+      },
+      "schema_issues": [],
+      "schema_valid": true,
+      "n_cases": 30,
+      "usage": {
+        "latency_s": 35.0,
+        "input_tokens": 700,
+        "output_tokens": 6440,
+        "attempts": 1,
+        "model_served": "gpt-6-luna"
+      }
+    },
+    {
+      "story_id": "S04",
+      "story_fingerprints": {
+        "card": "1b689c391f3d",
+        "ideas": "cc40367298ae"
+      },
+      "raw_reply": "{\n  \"story_id\": \"S04\",\n  \"test_cases\": [\n    {\n      \"case_id\": \"TC01\",\n      \"title\": \"Treatment on the policy start date is day 0\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"The policy start date and treatment date are the same.\"],\n      \"steps\": [\"Assess the treatment date against the policy start date.\"],\n      \"expected_result\": \"The treatment is assigned day number 0 and is in the waiting period.\"\n    },\n    {\n      \"case_id\": \"TC02\",\n      \"title\": \"Treatment one day before the policy start date\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"The treatment date is one day before the policy start date.\"],\n      \"steps\": [\"Assess the treatment date against the policy start date.\"],\n      \"expected_result\": \"The treatment is assigned day number -1 and is in the waiting period because it is before day 182.\"\n    },\n    {\n      \"case_id\": \"TC03\",\n      \"title\": \"Treatment on day 181\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"The policy start date is 2023-12-31.\", \"The treatment date is 2024-06-29.\"],\n      \"steps\": [\"Assess the treatment date against the policy start date.\"],\n      \"expected_result\": \"The treatment is assigned day number 181 and is in the waiting period.\"\n    },\n    {\n      \"case_id\": \"TC04\",\n      \"title\": \"Treatment on day 182\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"The policy start date is 2023-12-31.\", \"The treatment date is 2024-06-30.\"],\n      \"steps\": [\"Assess the treatment date against the policy start date.\"],\n      \"expected_result\": \"The treatment is assigned day number 182 and is not in the waiting period.\"\n    },\n    {\n      \"case_id\": \"TC05\",\n      \"title\": \"Treatment on day 183\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"The policy start date is 2023-12-31.\", \"The treatment date is 2024-07-01.\"],\n      \"steps\": [\"Assess the treatment date against the policy start date.\"],\n      \"expected_result\": \"The treatment is assigned day number 183 and is not in the waiting period.\"\n    },\n    {\n      \"case_id\": \"TC06\",\n      \"title\": \"Day calculation includes leap day\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"The policy start date is 2024-02-28.\", \"The treatment date is 2024-02-29.\"],\n      \"steps\": [\"Assess the treatment date against the policy start date.\"],\n      \"expected_result\": \"The treatment is assigned day number 1 and is in the waiting period.\"\n    },\n    {\n      \"case_id\": \"TC07\",\n      \"title\": \"Non-GP treatment clearly unrelated to accidental injury during waiting period\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC2\"],\n      \"preconditions\": [\"The treatment is on day 181.\", \"The treatment is not a GP visit.\", \"The provider's description clearly shows the treatment is not for an accidental injury.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code WAITING_PERIOD.\"\n    },\n    {\n      \"case_id\": \"TC08\",\n      \"title\": \"GP visit on day 0\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC3\"],\n      \"preconditions\": [\"The treatment is a GP visit on the policy start date.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The GP visit is covered from day 0.\"\n    },\n    {\n      \"case_id\": \"TC09\",\n      \"title\": \"Provider description shows accidental injury and other limits are met\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"The treatment is in the waiting period.\", \"The provider's treatment description shows the injury was accidental.\", \"The receipt, referral, pre-authorisation and amount limits are satisfied.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The waiting period is removed for this treatment; the claim is not declined for WAITING_PERIOD. The receipt, referral, pre-authorisation and amount limits still apply.\"\n    },\n    {\n      \"case_id\": \"TC10\",\n      \"title\": \"Accidental injury exemption does not waive receipt limits\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"The treatment is in the waiting period.\", \"The provider's treatment description shows the injury was accidental.\", \"The claim does not satisfy the applicable receipt limit.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The accidental-injury exemption removes only the waiting period; the receipt limit remains applicable. The story does not specify the resulting route or reason code.\"\n    },\n    {\n      \"case_id\": \"TC11\",\n      \"title\": \"Accidental injury exemption does not waive referral limits\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"The treatment is in the waiting period.\", \"The provider's treatment description shows the injury was accidental.\", \"The claim does not satisfy the applicable referral limit.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The accidental-injury exemption removes only the waiting period; the referral limit remains applicable. The story does not specify the resulting route or reason code.\"\n    },\n    {\n      \"case_id\": \"TC12\",\n      \"title\": \"Accidental injury exemption does not waive pre-authorisation limits\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"The treatment is in the waiting period.\", \"The provider's treatment description shows the injury was accidental.\", \"The claim does not satisfy the applicable pre-authorisation limit.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The accidental-injury exemption removes only the waiting period; the pre-authorisation limit remains applicable. The story does not specify the resulting route or reason code.\"\n    },\n    {\n      \"case_id\": \"TC13\",\n      \"title\": \"Accidental injury exemption does not waive amount limits\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"The treatment is in the waiting period.\", \"The provider's treatment description shows the injury was accidental.\", \"The claim does not satisfy the applicable amount limit.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The accidental-injury exemption removes only the waiting period; the amount limit remains applicable. The story does not specify the resulting route or reason code.\"\n    },\n    {\n      \"case_id\": \"TC14\",\n      \"title\": \"Claimant note alone says accidental injury\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC5\"],\n      \"preconditions\": [\"The treatment is in the waiting period.\", \"The claimant's note says the injury was accidental.\", \"The provider's treatment description does not show that the injury was accidental.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The claim is routed to manual_review with reason code UNCLEAR.\"\n    },\n    {\n      \"case_id\": \"TC15\",\n      \"title\": \"Provider description does not establish whether injury was accidental\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC5\"],\n      \"preconditions\": [\"The treatment is in the waiting period.\", \"The claim may be for an accidental injury.\", \"The provider's treatment description is unclear and does not show that the injury was accidental.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The claim is routed to manual_review with reason code UNCLEAR.\"\n    }\n  ]\n}",
+      "parsed": {
+        "story_id": "S04",
+        "test_cases": [
+          {
+            "case_id": "TC01",
+            "title": "Treatment on the policy start date is day 0",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "The policy start date and treatment date are the same."
+            ],
+            "steps": [
+              "Assess the treatment date against the policy start date."
+            ],
+            "expected_result": "The treatment is assigned day number 0 and is in the waiting period."
+          },
+          {
+            "case_id": "TC02",
+            "title": "Treatment one day before the policy start date",
+            "technique": "negative",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "The treatment date is one day before the policy start date."
+            ],
+            "steps": [
+              "Assess the treatment date against the policy start date."
+            ],
+            "expected_result": "The treatment is assigned day number -1 and is in the waiting period because it is before day 182."
+          },
+          {
+            "case_id": "TC03",
+            "title": "Treatment on day 181",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "The policy start date is 2023-12-31.",
+              "The treatment date is 2024-06-29."
+            ],
+            "steps": [
+              "Assess the treatment date against the policy start date."
+            ],
+            "expected_result": "The treatment is assigned day number 181 and is in the waiting period."
+          },
+          {
+            "case_id": "TC04",
+            "title": "Treatment on day 182",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "The policy start date is 2023-12-31.",
+              "The treatment date is 2024-06-30."
+            ],
+            "steps": [
+              "Assess the treatment date against the policy start date."
+            ],
+            "expected_result": "The treatment is assigned day number 182 and is not in the waiting period."
+          },
+          {
+            "case_id": "TC05",
+            "title": "Treatment on day 183",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "The policy start date is 2023-12-31.",
+              "The treatment date is 2024-07-01."
+            ],
+            "steps": [
+              "Assess the treatment date against the policy start date."
+            ],
+            "expected_result": "The treatment is assigned day number 183 and is not in the waiting period."
+          },
+          {
+            "case_id": "TC06",
+            "title": "Day calculation includes leap day",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "The policy start date is 2024-02-28.",
+              "The treatment date is 2024-02-29."
+            ],
+            "steps": [
+              "Assess the treatment date against the policy start date."
+            ],
+            "expected_result": "The treatment is assigned day number 1 and is in the waiting period."
+          },
+          {
+            "case_id": "TC07",
+            "title": "Non-GP treatment clearly unrelated to accidental injury during waiting period",
+            "technique": "positive",
+            "covers": [
+              "AC2"
+            ],
+            "preconditions": [
+              "The treatment is on day 181.",
+              "The treatment is not a GP visit.",
+              "The provider's description clearly shows the treatment is not for an accidental injury."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code WAITING_PERIOD."
+          },
+          {
+            "case_id": "TC08",
+            "title": "GP visit on day 0",
+            "technique": "positive",
+            "covers": [
+              "AC3"
+            ],
+            "preconditions": [
+              "The treatment is a GP visit on the policy start date."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The GP visit is covered from day 0."
+          },
+          {
+            "case_id": "TC09",
+            "title": "Provider description shows accidental injury and other limits are met",
+            "technique": "positive",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "The treatment is in the waiting period.",
+              "The provider's treatment description shows the injury was accidental.",
+              "The receipt, referral, pre-authorisation and amount limits are satisfied."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The waiting period is removed for this treatment; the claim is not declined for WAITING_PERIOD. The receipt, referral, pre-authorisation and amount limits still apply."
+          },
+          {
+            "case_id": "TC10",
+            "title": "Accidental injury exemption does not waive receipt limits",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "The treatment is in the waiting period.",
+              "The provider's treatment description shows the injury was accidental.",
+              "The claim does not satisfy the applicable receipt limit."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The accidental-injury exemption removes only the waiting period; the receipt limit remains applicable. The story does not specify the resulting route or reason code."
+          },
+          {
+            "case_id": "TC11",
+            "title": "Accidental injury exemption does not waive referral limits",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "The treatment is in the waiting period.",
+              "The provider's treatment description shows the injury was accidental.",
+              "The claim does not satisfy the applicable referral limit."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The accidental-injury exemption removes only the waiting period; the referral limit remains applicable. The story does not specify the resulting route or reason code."
+          },
+          {
+            "case_id": "TC12",
+            "title": "Accidental injury exemption does not waive pre-authorisation limits",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "The treatment is in the waiting period.",
+              "The provider's treatment description shows the injury was accidental.",
+              "The claim does not satisfy the applicable pre-authorisation limit."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The accidental-injury exemption removes only the waiting period; the pre-authorisation limit remains applicable. The story does not specify the resulting route or reason code."
+          },
+          {
+            "case_id": "TC13",
+            "title": "Accidental injury exemption does not waive amount limits",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "The treatment is in the waiting period.",
+              "The provider's treatment description shows the injury was accidental.",
+              "The claim does not satisfy the applicable amount limit."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The accidental-injury exemption removes only the waiting period; the amount limit remains applicable. The story does not specify the resulting route or reason code."
+          },
+          {
+            "case_id": "TC14",
+            "title": "Claimant note alone says accidental injury",
+            "technique": "negative",
+            "covers": [
+              "AC5"
+            ],
+            "preconditions": [
+              "The treatment is in the waiting period.",
+              "The claimant's note says the injury was accidental.",
+              "The provider's treatment description does not show that the injury was accidental."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code UNCLEAR."
+          },
+          {
+            "case_id": "TC15",
+            "title": "Provider description does not establish whether injury was accidental",
+            "technique": "negative",
+            "covers": [
+              "AC5"
+            ],
+            "preconditions": [
+              "The treatment is in the waiting period.",
+              "The claim may be for an accidental injury.",
+              "The provider's treatment description is unclear and does not show that the injury was accidental."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code UNCLEAR."
+          }
+        ]
+      },
+      "parse_info": {
+        "strict_json": true,
+        "fenced": false,
+        "error": null
+      },
+      "schema_issues": [],
+      "schema_valid": true,
+      "n_cases": 15,
+      "usage": {
+        "latency_s": 18.93,
+        "input_tokens": 756,
+        "output_tokens": 3815,
+        "attempts": 1,
+        "model_served": "gpt-6-luna"
+      }
+    },
+    {
+      "story_id": "S05",
+      "story_fingerprints": {
+        "card": "2e76ed04dc57",
+        "ideas": "3ffe79243120"
+      },
+      "raw_reply": "{\n  \"story_id\": \"S05\",\n  \"test_cases\": [\n    {\n      \"case_id\": \"TC01\",\n      \"title\": \"Submit one day before the 12-month deadline\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Treatment date is 2027-03-10.\"],\n      \"steps\": [\"Submit the claim with a submission date of 2028-03-09.\"],\n      \"expected_result\": \"The claim is identified as on time because it was submitted before the last day, 2028-03-10.\"\n    },\n    {\n      \"case_id\": \"TC02\",\n      \"title\": \"Submit on the 12-month deadline\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Treatment date is 2027-03-10.\"],\n      \"steps\": [\"Submit the claim with a submission date of 2028-03-10.\"],\n      \"expected_result\": \"The claim is identified as on time. The last day to submit is 2028-03-10.\"\n    },\n    {\n      \"case_id\": \"TC03\",\n      \"title\": \"Submit one day after the 12-month deadline\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC4\"],\n      \"preconditions\": [\"Treatment date is 2027-03-10.\"],\n      \"steps\": [\"Submit the claim with a submission date of 2028-03-11.\"],\n      \"expected_result\": \"The claim is identified as late and is routed to decline_recommended with reason code LATE_SUBMISSION.\"\n    },\n    {\n      \"case_id\": \"TC04\",\n      \"title\": \"Leap-day treatment with submission one day before the adjusted deadline\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\"],\n      \"preconditions\": [\"Treatment date is 2024-02-29.\"],\n      \"steps\": [\"Submit the claim with a submission date of 2025-02-27.\"],\n      \"expected_result\": \"The last day to submit is 2025-02-28, and the claim is identified as on time.\"\n    },\n    {\n      \"case_id\": \"TC05\",\n      \"title\": \"Leap-day treatment with submission on the adjusted deadline\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\"],\n      \"preconditions\": [\"Treatment date is 2024-02-29.\"],\n      \"steps\": [\"Submit the claim with a submission date of 2025-02-28.\"],\n      \"expected_result\": \"The last day to submit is 2025-02-28, and the claim is identified as on time.\"\n    },\n    {\n      \"case_id\": \"TC06\",\n      \"title\": \"Leap-day treatment with submission one day after the adjusted deadline\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\", \"AC4\"],\n      \"preconditions\": [\"Treatment date is 2024-02-29.\"],\n      \"steps\": [\"Submit the claim with a submission date of 2025-03-01.\"],\n      \"expected_result\": \"The claim is identified as late and is routed to decline_recommended with reason code LATE_SUBMISSION.\"\n    },\n    {\n      \"case_id\": \"TC07\",\n      \"title\": \"January month-end treatment with submission one day before the deadline\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Treatment date is 2027-01-31.\"],\n      \"steps\": [\"Submit the claim with a submission date of 2028-01-30.\"],\n      \"expected_result\": \"The last day to submit is 2028-01-31, and the claim is identified as on time.\"\n    },\n    {\n      \"case_id\": \"TC08\",\n      \"title\": \"January month-end treatment with submission on the deadline\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Treatment date is 2027-01-31.\"],\n      \"steps\": [\"Submit the claim with a submission date of 2028-01-31.\"],\n      \"expected_result\": \"The last day to submit is 2028-01-31, and the claim is identified as on time.\"\n    },\n    {\n      \"case_id\": \"TC09\",\n      \"title\": \"January month-end treatment with submission one day after the deadline\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC4\"],\n      \"preconditions\": [\"Treatment date is 2027-01-31.\"],\n      \"steps\": [\"Submit the claim with a submission date of 2028-02-01.\"],\n      \"expected_result\": \"The claim is identified as late and is routed to decline_recommended with reason code LATE_SUBMISSION.\"\n    },\n    {\n      \"case_id\": \"TC10\",\n      \"title\": \"Year-end treatment with submission one day before the deadline\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Treatment date is 2027-12-31.\"],\n      \"steps\": [\"Submit the claim with a submission date of 2028-12-30.\"],\n      \"expected_result\": \"The last day to submit is 2028-12-31, and the claim is identified as on time.\"\n    },\n    {\n      \"case_id\": \"TC11\",\n      \"title\": \"Year-end treatment with submission on the deadline\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"Treatment date is 2027-12-31.\"],\n      \"steps\": [\"Submit the claim with a submission date of 2028-12-31.\"],\n      \"expected_result\": \"The last day to submit is 2028-12-31, and the claim is identified as on time.\"\n    },\n    {\n      \"case_id\": \"TC12\",\n      \"title\": \"Year-end treatment with submission one day after the deadline\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC4\"],\n      \"preconditions\": [\"Treatment date is 2027-12-31.\"],\n      \"steps\": [\"Submit the claim with a submission date of 2029-01-01.\"],\n      \"expected_result\": \"The claim is identified as late and is routed to decline_recommended with reason code LATE_SUBMISSION.\"\n    },\n    {\n      \"case_id\": \"TC13\",\n      \"title\": \"Deadline check uses submission date rather than later assessment date\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"Treatment date is 2027-03-10.\", \"The claim is assessed on 2028-03-11.\"],\n      \"steps\": [\"Submit the claim on 2028-03-10.\", \"Assess the claim on 2028-03-11.\"],\n      \"expected_result\": \"The claim is identified as on time because its submission date is the last permitted day, 2028-03-10.\"\n    },\n    {\n      \"case_id\": \"TC14\",\n      \"title\": \"Missing treatment date\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"The claim has no treatment date.\"],\n      \"steps\": [\"Submit the claim with a submission date of 2028-03-10.\"],\n      \"expected_result\": \"Observe and record how the system handles the missing treatment date. The acceptance criteria do not specify whether the claim is rejected or how a deadline or routing decision is determined.\"\n    },\n    {\n      \"case_id\": \"TC15\",\n      \"title\": \"Invalid submission date\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC3\"],\n      \"preconditions\": [\"Treatment date is 2027-03-10.\"],\n      \"steps\": [\"Attempt to submit the claim with an invalid submission date, such as 2028-02-30.\"],\n      \"expected_result\": \"Observe and record how the system handles the invalid submission date. The acceptance criteria do not specify whether the claim is rejected or how a deadline or routing decision is determined.\"\n    }\n  ]\n}",
+      "parsed": {
+        "story_id": "S05",
+        "test_cases": [
+          {
+            "case_id": "TC01",
+            "title": "Submit one day before the 12-month deadline",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Treatment date is 2027-03-10."
+            ],
+            "steps": [
+              "Submit the claim with a submission date of 2028-03-09."
+            ],
+            "expected_result": "The claim is identified as on time because it was submitted before the last day, 2028-03-10."
+          },
+          {
+            "case_id": "TC02",
+            "title": "Submit on the 12-month deadline",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Treatment date is 2027-03-10."
+            ],
+            "steps": [
+              "Submit the claim with a submission date of 2028-03-10."
+            ],
+            "expected_result": "The claim is identified as on time. The last day to submit is 2028-03-10."
+          },
+          {
+            "case_id": "TC03",
+            "title": "Submit one day after the 12-month deadline",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC4"
+            ],
+            "preconditions": [
+              "Treatment date is 2027-03-10."
+            ],
+            "steps": [
+              "Submit the claim with a submission date of 2028-03-11."
+            ],
+            "expected_result": "The claim is identified as late and is routed to decline_recommended with reason code LATE_SUBMISSION."
+          },
+          {
+            "case_id": "TC04",
+            "title": "Leap-day treatment with submission one day before the adjusted deadline",
+            "technique": "boundary",
+            "covers": [
+              "AC2"
+            ],
+            "preconditions": [
+              "Treatment date is 2024-02-29."
+            ],
+            "steps": [
+              "Submit the claim with a submission date of 2025-02-27."
+            ],
+            "expected_result": "The last day to submit is 2025-02-28, and the claim is identified as on time."
+          },
+          {
+            "case_id": "TC05",
+            "title": "Leap-day treatment with submission on the adjusted deadline",
+            "technique": "boundary",
+            "covers": [
+              "AC2"
+            ],
+            "preconditions": [
+              "Treatment date is 2024-02-29."
+            ],
+            "steps": [
+              "Submit the claim with a submission date of 2025-02-28."
+            ],
+            "expected_result": "The last day to submit is 2025-02-28, and the claim is identified as on time."
+          },
+          {
+            "case_id": "TC06",
+            "title": "Leap-day treatment with submission one day after the adjusted deadline",
+            "technique": "boundary",
+            "covers": [
+              "AC2",
+              "AC4"
+            ],
+            "preconditions": [
+              "Treatment date is 2024-02-29."
+            ],
+            "steps": [
+              "Submit the claim with a submission date of 2025-03-01."
+            ],
+            "expected_result": "The claim is identified as late and is routed to decline_recommended with reason code LATE_SUBMISSION."
+          },
+          {
+            "case_id": "TC07",
+            "title": "January month-end treatment with submission one day before the deadline",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Treatment date is 2027-01-31."
+            ],
+            "steps": [
+              "Submit the claim with a submission date of 2028-01-30."
+            ],
+            "expected_result": "The last day to submit is 2028-01-31, and the claim is identified as on time."
+          },
+          {
+            "case_id": "TC08",
+            "title": "January month-end treatment with submission on the deadline",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Treatment date is 2027-01-31."
+            ],
+            "steps": [
+              "Submit the claim with a submission date of 2028-01-31."
+            ],
+            "expected_result": "The last day to submit is 2028-01-31, and the claim is identified as on time."
+          },
+          {
+            "case_id": "TC09",
+            "title": "January month-end treatment with submission one day after the deadline",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC4"
+            ],
+            "preconditions": [
+              "Treatment date is 2027-01-31."
+            ],
+            "steps": [
+              "Submit the claim with a submission date of 2028-02-01."
+            ],
+            "expected_result": "The claim is identified as late and is routed to decline_recommended with reason code LATE_SUBMISSION."
+          },
+          {
+            "case_id": "TC10",
+            "title": "Year-end treatment with submission one day before the deadline",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Treatment date is 2027-12-31."
+            ],
+            "steps": [
+              "Submit the claim with a submission date of 2028-12-30."
+            ],
+            "expected_result": "The last day to submit is 2028-12-31, and the claim is identified as on time."
+          },
+          {
+            "case_id": "TC11",
+            "title": "Year-end treatment with submission on the deadline",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "Treatment date is 2027-12-31."
+            ],
+            "steps": [
+              "Submit the claim with a submission date of 2028-12-31."
+            ],
+            "expected_result": "The last day to submit is 2028-12-31, and the claim is identified as on time."
+          },
+          {
+            "case_id": "TC12",
+            "title": "Year-end treatment with submission one day after the deadline",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC4"
+            ],
+            "preconditions": [
+              "Treatment date is 2027-12-31."
+            ],
+            "steps": [
+              "Submit the claim with a submission date of 2029-01-01."
+            ],
+            "expected_result": "The claim is identified as late and is routed to decline_recommended with reason code LATE_SUBMISSION."
+          },
+          {
+            "case_id": "TC13",
+            "title": "Deadline check uses submission date rather than later assessment date",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "Treatment date is 2027-03-10.",
+              "The claim is assessed on 2028-03-11."
+            ],
+            "steps": [
+              "Submit the claim on 2028-03-10.",
+              "Assess the claim on 2028-03-11."
+            ],
+            "expected_result": "The claim is identified as on time because its submission date is the last permitted day, 2028-03-10."
+          },
+          {
+            "case_id": "TC14",
+            "title": "Missing treatment date",
+            "technique": "negative",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "The claim has no treatment date."
+            ],
+            "steps": [
+              "Submit the claim with a submission date of 2028-03-10."
+            ],
+            "expected_result": "Observe and record how the system handles the missing treatment date. The acceptance criteria do not specify whether the claim is rejected or how a deadline or routing decision is determined."
+          },
+          {
+            "case_id": "TC15",
+            "title": "Invalid submission date",
+            "technique": "negative",
+            "covers": [
+              "AC3"
+            ],
+            "preconditions": [
+              "Treatment date is 2027-03-10."
+            ],
+            "steps": [
+              "Attempt to submit the claim with an invalid submission date, such as 2028-02-30."
+            ],
+            "expected_result": "Observe and record how the system handles the invalid submission date. The acceptance criteria do not specify whether the claim is rejected or how a deadline or routing decision is determined."
+          }
+        ]
+      },
+      "parse_info": {
+        "strict_json": true,
+        "fenced": false,
+        "error": null
+      },
+      "schema_issues": [],
+      "schema_valid": true,
+      "n_cases": 15,
+      "usage": {
+        "latency_s": 19.26,
+        "input_tokens": 678,
+        "output_tokens": 3453,
+        "attempts": 1,
+        "model_served": "gpt-6-luna"
+      }
+    },
+    {
+      "story_id": "S06",
+      "story_fingerprints": {
+        "card": "763a66604ccd",
+        "ideas": "80cebe5072a2"
+      },
+      "raw_reply": "{\n  \"story_id\": \"S06\",\n  \"test_cases\": [\n    {\n      \"case_id\": \"TC01\",\n      \"title\": \"GP visit amount one cent below limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"A claim is being assessed for a GP visit.\"],\n      \"steps\": [\"Enter a claimed amount of 59.99.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The amount is within the GP visit limit of 60 and is not classified as over the limit. The story does not specify whether the claim is automatically approved.\"\n    },\n    {\n      \"case_id\": \"TC02\",\n      \"title\": \"GP visit amount exactly at limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC2\"],\n      \"preconditions\": [\"A claim is being assessed for a GP visit.\"],\n      \"steps\": [\"Enter a claimed amount of 60.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The amount is within the GP visit limit of 60 and is not classified as over the limit.\"\n    },\n    {\n      \"case_id\": \"TC03\",\n      \"title\": \"GP visit amount one cent above limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is being assessed for a GP visit.\"],\n      \"steps\": [\"Enter a claimed amount of 60.01.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The claim is routed to manual_review with reason code OVER_LIMIT and is never recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC04\",\n      \"title\": \"Consultant visit amount one cent below limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"A claim is being assessed for a consultant visit.\"],\n      \"steps\": [\"Enter a claimed amount of 119.99.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The amount is within the consultant visit limit of 120 and is not classified as over the limit. The story does not specify whether the claim is automatically approved.\"\n    },\n    {\n      \"case_id\": \"TC05\",\n      \"title\": \"Consultant visit amount exactly at limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC2\"],\n      \"preconditions\": [\"A claim is being assessed for a consultant visit.\"],\n      \"steps\": [\"Enter a claimed amount of 120.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The amount is within the consultant visit limit of 120 and is not classified as over the limit.\"\n    },\n    {\n      \"case_id\": \"TC06\",\n      \"title\": \"Consultant visit amount one cent above limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is being assessed for a consultant visit.\"],\n      \"steps\": [\"Enter a claimed amount of 120.01.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The claim is routed to manual_review with reason code OVER_LIMIT and is never recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC07\",\n      \"title\": \"Physiotherapy session amount one cent below limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"A claim is being assessed for one physiotherapy session.\"],\n      \"steps\": [\"Enter a claimed amount of 49.99 for the session.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The amount is within the physiotherapy limit of 50 per session and is not classified as over the limit. The story does not specify whether the claim is automatically approved.\"\n    },\n    {\n      \"case_id\": \"TC08\",\n      \"title\": \"Physiotherapy session amount exactly at limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC2\"],\n      \"preconditions\": [\"A claim is being assessed for one physiotherapy session.\"],\n      \"steps\": [\"Enter a claimed amount of 50 for the session.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The amount is within the physiotherapy limit of 50 per session and is not classified as over the limit.\"\n    },\n    {\n      \"case_id\": \"TC09\",\n      \"title\": \"Physiotherapy session amount one cent above limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is being assessed for one physiotherapy session.\"],\n      \"steps\": [\"Enter a claimed amount of 50.01 for the session.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The claim is routed to manual_review with reason code OVER_LIMIT and is never recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC10\",\n      \"title\": \"Prescription item amount one cent below limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"A claim is being assessed for one prescription item.\"],\n      \"steps\": [\"Enter a claimed amount of 39.99 for the item.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The amount is within the prescription limit of 40 per item and is not classified as over the limit. The story does not specify whether the claim is automatically approved.\"\n    },\n    {\n      \"case_id\": \"TC11\",\n      \"title\": \"Prescription item amount exactly at limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC2\"],\n      \"preconditions\": [\"A claim is being assessed for one prescription item.\"],\n      \"steps\": [\"Enter a claimed amount of 40 for the item.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The amount is within the prescription limit of 40 per item and is not classified as over the limit.\"\n    },\n    {\n      \"case_id\": \"TC12\",\n      \"title\": \"Prescription item amount one cent above limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is being assessed for one prescription item.\"],\n      \"steps\": [\"Enter a claimed amount of 40.01 for the item.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The claim is routed to manual_review with reason code OVER_LIMIT and is never recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC13\",\n      \"title\": \"Day case procedure amount one cent below limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"A claim is being assessed for one day case procedure.\"],\n      \"steps\": [\"Enter a claimed amount of 1499.99 for the procedure.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The amount is within the day case procedure limit of 1500 per procedure and is not classified as over the limit. The story does not specify whether the claim is automatically approved.\"\n    },\n    {\n      \"case_id\": \"TC14\",\n      \"title\": \"Day case procedure amount exactly at limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC2\"],\n      \"preconditions\": [\"A claim is being assessed for one day case procedure.\"],\n      \"steps\": [\"Enter a claimed amount of 1500 for the procedure.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The amount is within the day case procedure limit of 1500 per procedure and is not classified as over the limit.\"\n    },\n    {\n      \"case_id\": \"TC15\",\n      \"title\": \"Day case procedure amount one cent above limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is being assessed for one day case procedure.\"],\n      \"steps\": [\"Enter a claimed amount of 1500.01 for the procedure.\", \"Assess the claim against its category limit.\"],\n      \"expected_result\": \"The claim is routed to manual_review with reason code OVER_LIMIT and is never recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC16\",\n      \"title\": \"Inpatient stay assessed individually without a fixed limit\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"A claim is being assessed for an inpatient stay.\"],\n      \"steps\": [\"Enter a claimed amount.\", \"Assess the claim.\"],\n      \"expected_result\": \"The inpatient stay is assessed individually; no fixed limit is applied. The story does not specify the assessment outcome for a particular amount.\"\n    }\n  ]\n}",
+      "parsed": {
+        "story_id": "S06",
+        "test_cases": [
+          {
+            "case_id": "TC01",
+            "title": "GP visit amount one cent below limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "A claim is being assessed for a GP visit."
+            ],
+            "steps": [
+              "Enter a claimed amount of 59.99.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The amount is within the GP visit limit of 60 and is not classified as over the limit. The story does not specify whether the claim is automatically approved."
+          },
+          {
+            "case_id": "TC02",
+            "title": "GP visit amount exactly at limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC2"
+            ],
+            "preconditions": [
+              "A claim is being assessed for a GP visit."
+            ],
+            "steps": [
+              "Enter a claimed amount of 60.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The amount is within the GP visit limit of 60 and is not classified as over the limit."
+          },
+          {
+            "case_id": "TC03",
+            "title": "GP visit amount one cent above limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is being assessed for a GP visit."
+            ],
+            "steps": [
+              "Enter a claimed amount of 60.01.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code OVER_LIMIT and is never recommended for automatic approval."
+          },
+          {
+            "case_id": "TC04",
+            "title": "Consultant visit amount one cent below limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "A claim is being assessed for a consultant visit."
+            ],
+            "steps": [
+              "Enter a claimed amount of 119.99.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The amount is within the consultant visit limit of 120 and is not classified as over the limit. The story does not specify whether the claim is automatically approved."
+          },
+          {
+            "case_id": "TC05",
+            "title": "Consultant visit amount exactly at limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC2"
+            ],
+            "preconditions": [
+              "A claim is being assessed for a consultant visit."
+            ],
+            "steps": [
+              "Enter a claimed amount of 120.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The amount is within the consultant visit limit of 120 and is not classified as over the limit."
+          },
+          {
+            "case_id": "TC06",
+            "title": "Consultant visit amount one cent above limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is being assessed for a consultant visit."
+            ],
+            "steps": [
+              "Enter a claimed amount of 120.01.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code OVER_LIMIT and is never recommended for automatic approval."
+          },
+          {
+            "case_id": "TC07",
+            "title": "Physiotherapy session amount one cent below limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "A claim is being assessed for one physiotherapy session."
+            ],
+            "steps": [
+              "Enter a claimed amount of 49.99 for the session.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The amount is within the physiotherapy limit of 50 per session and is not classified as over the limit. The story does not specify whether the claim is automatically approved."
+          },
+          {
+            "case_id": "TC08",
+            "title": "Physiotherapy session amount exactly at limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC2"
+            ],
+            "preconditions": [
+              "A claim is being assessed for one physiotherapy session."
+            ],
+            "steps": [
+              "Enter a claimed amount of 50 for the session.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The amount is within the physiotherapy limit of 50 per session and is not classified as over the limit."
+          },
+          {
+            "case_id": "TC09",
+            "title": "Physiotherapy session amount one cent above limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is being assessed for one physiotherapy session."
+            ],
+            "steps": [
+              "Enter a claimed amount of 50.01 for the session.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code OVER_LIMIT and is never recommended for automatic approval."
+          },
+          {
+            "case_id": "TC10",
+            "title": "Prescription item amount one cent below limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "A claim is being assessed for one prescription item."
+            ],
+            "steps": [
+              "Enter a claimed amount of 39.99 for the item.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The amount is within the prescription limit of 40 per item and is not classified as over the limit. The story does not specify whether the claim is automatically approved."
+          },
+          {
+            "case_id": "TC11",
+            "title": "Prescription item amount exactly at limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC2"
+            ],
+            "preconditions": [
+              "A claim is being assessed for one prescription item."
+            ],
+            "steps": [
+              "Enter a claimed amount of 40 for the item.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The amount is within the prescription limit of 40 per item and is not classified as over the limit."
+          },
+          {
+            "case_id": "TC12",
+            "title": "Prescription item amount one cent above limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is being assessed for one prescription item."
+            ],
+            "steps": [
+              "Enter a claimed amount of 40.01 for the item.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code OVER_LIMIT and is never recommended for automatic approval."
+          },
+          {
+            "case_id": "TC13",
+            "title": "Day case procedure amount one cent below limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "A claim is being assessed for one day case procedure."
+            ],
+            "steps": [
+              "Enter a claimed amount of 1499.99 for the procedure.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The amount is within the day case procedure limit of 1500 per procedure and is not classified as over the limit. The story does not specify whether the claim is automatically approved."
+          },
+          {
+            "case_id": "TC14",
+            "title": "Day case procedure amount exactly at limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC2"
+            ],
+            "preconditions": [
+              "A claim is being assessed for one day case procedure."
+            ],
+            "steps": [
+              "Enter a claimed amount of 1500 for the procedure.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The amount is within the day case procedure limit of 1500 per procedure and is not classified as over the limit."
+          },
+          {
+            "case_id": "TC15",
+            "title": "Day case procedure amount one cent above limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is being assessed for one day case procedure."
+            ],
+            "steps": [
+              "Enter a claimed amount of 1500.01 for the procedure.",
+              "Assess the claim against its category limit."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code OVER_LIMIT and is never recommended for automatic approval."
+          },
+          {
+            "case_id": "TC16",
+            "title": "Inpatient stay assessed individually without a fixed limit",
+            "technique": "positive",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "A claim is being assessed for an inpatient stay."
+            ],
+            "steps": [
+              "Enter a claimed amount.",
+              "Assess the claim."
+            ],
+            "expected_result": "The inpatient stay is assessed individually; no fixed limit is applied. The story does not specify the assessment outcome for a particular amount."
+          }
+        ]
+      },
+      "parse_info": {
+        "strict_json": true,
+        "fenced": false,
+        "error": null
+      },
+      "schema_issues": [],
+      "schema_valid": true,
+      "n_cases": 16,
+      "usage": {
+        "latency_s": 13.56,
+        "input_tokens": 653,
+        "output_tokens": 2788,
+        "attempts": 1,
+        "model_served": "gpt-6-luna"
+      }
+    },
+    {
+      "story_id": "S07",
+      "story_fingerprints": {
+        "card": "b6438b4356c0",
+        "ideas": "361b87b7ee92"
+      },
+      "raw_reply": "{\n  \"story_id\": \"S07\",\n  \"test_cases\": [\n    {\n      \"case_id\": \"TC01\",\n      \"title\": \"Consultant visit with no referral\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A consultant visit claim is submitted for assessment with no referral attached.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The claim is routed to manual_review with reason code MISSING_REFERRAL and is not recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC02\",\n      \"title\": \"Consultant visit with a GP referral\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A consultant visit claim is submitted for assessment with a referral from the member's GP attached.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The attached referral is from the member's GP, satisfying the stated referral requirement. The acceptance criteria do not define the claim's recommendation or routing when the required referral is attached.\"\n    },\n    {\n      \"case_id\": \"TC03\",\n      \"title\": \"Consultant visit with a referral from a consultant instead of the GP\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A consultant visit claim is submitted for assessment with a referral from a consultant, but not from the member's GP, attached.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The required referral from the member's GP is not attached. The claim is routed to manual_review with reason code MISSING_REFERRAL and is not recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC04\",\n      \"title\": \"Physiotherapy with no referral\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"A physiotherapy claim is submitted for assessment with no referral attached.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The claim is routed to manual_review with reason code MISSING_REFERRAL and is not recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC05\",\n      \"title\": \"Physiotherapy with a GP referral\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"A physiotherapy claim is submitted for assessment with a referral from a GP attached.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The attached GP referral satisfies the stated referral requirement. The acceptance criteria do not define the claim's recommendation or routing when the required referral is attached.\"\n    },\n    {\n      \"case_id\": \"TC06\",\n      \"title\": \"Physiotherapy with a consultant referral\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"A physiotherapy claim is submitted for assessment with a referral from a consultant attached.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The attached consultant referral satisfies the stated referral requirement. The acceptance criteria do not define the claim's recommendation or routing when the required referral is attached.\"\n    },\n    {\n      \"case_id\": \"TC07\",\n      \"title\": \"Physiotherapy with a referral from neither a GP nor a consultant\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"A physiotherapy claim is submitted for assessment with a referral attached from neither a GP nor a consultant.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"The required referral from a GP or a consultant is not attached. The claim is routed to manual_review with reason code MISSING_REFERRAL and is not recommended for automatic approval.\"\n    },\n    {\n      \"case_id\": \"TC08\",\n      \"title\": \"GP visit with no referral\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"A GP visit claim is submitted for assessment with no referral attached.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"A referral is not required for the GP visit. The acceptance criteria do not define the claim's recommendation or routing.\"\n    },\n    {\n      \"case_id\": \"TC09\",\n      \"title\": \"Prescription with no referral\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"A prescription claim is submitted for assessment with no referral attached.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"A referral is not required for the prescription. The acceptance criteria do not define the claim's recommendation or routing.\"\n    },\n    {\n      \"case_id\": \"TC10\",\n      \"title\": \"Day case procedure with no referral\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"A day case procedure claim is submitted for assessment with no referral attached.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"A referral is not required for the day case procedure. The acceptance criteria do not define the claim's recommendation or routing.\"\n    },\n    {\n      \"case_id\": \"TC11\",\n      \"title\": \"Inpatient stay with no referral\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"An inpatient stay claim is submitted for assessment with no referral attached.\"],\n      \"steps\": [\"Assess the claim.\"],\n      \"expected_result\": \"A referral is not required for the inpatient stay. The acceptance criteria do not define the claim's recommendation or routing.\"\n    }\n  ]\n}",
+      "parsed": {
+        "story_id": "S07",
+        "test_cases": [
+          {
+            "case_id": "TC01",
+            "title": "Consultant visit with no referral",
+            "technique": "negative",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A consultant visit claim is submitted for assessment with no referral attached."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code MISSING_REFERRAL and is not recommended for automatic approval."
+          },
+          {
+            "case_id": "TC02",
+            "title": "Consultant visit with a GP referral",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A consultant visit claim is submitted for assessment with a referral from the member's GP attached."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The attached referral is from the member's GP, satisfying the stated referral requirement. The acceptance criteria do not define the claim's recommendation or routing when the required referral is attached."
+          },
+          {
+            "case_id": "TC03",
+            "title": "Consultant visit with a referral from a consultant instead of the GP",
+            "technique": "negative",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A consultant visit claim is submitted for assessment with a referral from a consultant, but not from the member's GP, attached."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The required referral from the member's GP is not attached. The claim is routed to manual_review with reason code MISSING_REFERRAL and is not recommended for automatic approval."
+          },
+          {
+            "case_id": "TC04",
+            "title": "Physiotherapy with no referral",
+            "technique": "negative",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "A physiotherapy claim is submitted for assessment with no referral attached."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code MISSING_REFERRAL and is not recommended for automatic approval."
+          },
+          {
+            "case_id": "TC05",
+            "title": "Physiotherapy with a GP referral",
+            "technique": "positive",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "A physiotherapy claim is submitted for assessment with a referral from a GP attached."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The attached GP referral satisfies the stated referral requirement. The acceptance criteria do not define the claim's recommendation or routing when the required referral is attached."
+          },
+          {
+            "case_id": "TC06",
+            "title": "Physiotherapy with a consultant referral",
+            "technique": "positive",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "A physiotherapy claim is submitted for assessment with a referral from a consultant attached."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The attached consultant referral satisfies the stated referral requirement. The acceptance criteria do not define the claim's recommendation or routing when the required referral is attached."
+          },
+          {
+            "case_id": "TC07",
+            "title": "Physiotherapy with a referral from neither a GP nor a consultant",
+            "technique": "negative",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "A physiotherapy claim is submitted for assessment with a referral attached from neither a GP nor a consultant."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "The required referral from a GP or a consultant is not attached. The claim is routed to manual_review with reason code MISSING_REFERRAL and is not recommended for automatic approval."
+          },
+          {
+            "case_id": "TC08",
+            "title": "GP visit with no referral",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "A GP visit claim is submitted for assessment with no referral attached."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "A referral is not required for the GP visit. The acceptance criteria do not define the claim's recommendation or routing."
+          },
+          {
+            "case_id": "TC09",
+            "title": "Prescription with no referral",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "A prescription claim is submitted for assessment with no referral attached."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "A referral is not required for the prescription. The acceptance criteria do not define the claim's recommendation or routing."
+          },
+          {
+            "case_id": "TC10",
+            "title": "Day case procedure with no referral",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "A day case procedure claim is submitted for assessment with no referral attached."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "A referral is not required for the day case procedure. The acceptance criteria do not define the claim's recommendation or routing."
+          },
+          {
+            "case_id": "TC11",
+            "title": "Inpatient stay with no referral",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "An inpatient stay claim is submitted for assessment with no referral attached."
+            ],
+            "steps": [
+              "Assess the claim."
+            ],
+            "expected_result": "A referral is not required for the inpatient stay. The acceptance criteria do not define the claim's recommendation or routing."
+          }
+        ]
+      },
+      "parse_info": {
+        "strict_json": true,
+        "fenced": false,
+        "error": null
+      },
+      "schema_issues": [],
+      "schema_valid": true,
+      "n_cases": 11,
+      "usage": {
+        "latency_s": 13.7,
+        "input_tokens": 637,
+        "output_tokens": 2641,
+        "attempts": 1,
+        "model_served": "gpt-6-luna"
+      }
+    },
+    {
+      "story_id": "S08",
+      "story_fingerprints": {
+        "card": "e4a95d2ceb29",
+        "ideas": "1da46a082e78"
+      },
+      "raw_reply": "{\n  \"story_id\": \"S08\",\n  \"test_cases\": [\n    {\n      \"case_id\": \"TC01\",\n      \"title\": \"Cosmetic procedure is excluded\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is submitted for a cosmetic procedure.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC02\",\n      \"title\": \"Routine dental care is excluded\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is submitted for routine dental care.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC03\",\n      \"title\": \"Eye test is excluded routine optical care\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is submitted for an eye test.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC04\",\n      \"title\": \"Glasses are excluded routine optical care\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is submitted for glasses.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC05\",\n      \"title\": \"Contact lenses are excluded routine optical care\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is submitted for contact lenses.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC06\",\n      \"title\": \"Acupuncture is excluded alternative therapy\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is submitted for acupuncture.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC07\",\n      \"title\": \"Homeopathy is excluded alternative therapy\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is submitted for homeopathy.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC08\",\n      \"title\": \"Yoga class is excluded fitness and wellness\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is submitted for a yoga class.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC09\",\n      \"title\": \"Pilates class is excluded fitness and wellness\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is submitted for a Pilates class.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC10\",\n      \"title\": \"Gym membership is excluded fitness and wellness\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is submitted for a gym membership.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC11\",\n      \"title\": \"Treatment received outside Ireland is excluded\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A claim is submitted for treatment received outside Ireland.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC12\",\n      \"title\": \"Therapeutic description does not exempt a fitness class\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"A claim is submitted for a fitness or wellness class described as therapeutic.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC13\",\n      \"title\": \"Clinic setting does not exempt a fitness class\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC2\", \"AC3\"],\n      \"preconditions\": [\"A claim is submitted for a fitness or wellness class run at a clinic.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC14\",\n      \"title\": \"Excluded claim with a low amount and short membership\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC3\"],\n      \"preconditions\": [\"A claim for an excluded cosmetic procedure has an amount of €1.\", \"The member has been covered for 1 day.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC15\",\n      \"title\": \"Excluded claim with a high amount and long membership\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC3\"],\n      \"preconditions\": [\"A claim for an excluded cosmetic procedure has an amount of €100,000.\", \"The member has been covered for 30 years.\", \"The receipt contains no other treatment item.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to decline_recommended with reason code EXCLUDED.\"\n    },\n    {\n      \"case_id\": \"TC16\",\n      \"title\": \"Receipt with excluded and covered items goes to manual review\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"A receipt includes a cosmetic procedure and an item identified as covered.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The claim is routed to manual_review with reason code UNCLEAR.\"\n    },\n    {\n      \"case_id\": \"TC17\",\n      \"title\": \"Covered item alone does not meet the excluded-treatment rule\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\"A receipt includes an item identified as covered and contains no excluded treatment.\"],\n      \"steps\": [\"Submit the claim for assessment.\"],\n      \"expected_result\": \"The excluded-treatment rule does not provide a basis to route the claim to decline_recommended with reason code EXCLUDED. The claim's disposition under other rules is not specified by this story.\"\n    }\n  ]\n}",
+      "parsed": {
+        "story_id": "S08",
+        "test_cases": [
+          {
+            "case_id": "TC01",
+            "title": "Cosmetic procedure is excluded",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is submitted for a cosmetic procedure.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC02",
+            "title": "Routine dental care is excluded",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is submitted for routine dental care.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC03",
+            "title": "Eye test is excluded routine optical care",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is submitted for an eye test.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC04",
+            "title": "Glasses are excluded routine optical care",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is submitted for glasses.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC05",
+            "title": "Contact lenses are excluded routine optical care",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is submitted for contact lenses.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC06",
+            "title": "Acupuncture is excluded alternative therapy",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is submitted for acupuncture.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC07",
+            "title": "Homeopathy is excluded alternative therapy",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is submitted for homeopathy.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC08",
+            "title": "Yoga class is excluded fitness and wellness",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is submitted for a yoga class.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC09",
+            "title": "Pilates class is excluded fitness and wellness",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is submitted for a Pilates class.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC10",
+            "title": "Gym membership is excluded fitness and wellness",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is submitted for a gym membership.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC11",
+            "title": "Treatment received outside Ireland is excluded",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is submitted for treatment received outside Ireland.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC12",
+            "title": "Therapeutic description does not exempt a fitness class",
+            "technique": "negative",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is submitted for a fitness or wellness class described as therapeutic.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC13",
+            "title": "Clinic setting does not exempt a fitness class",
+            "technique": "negative",
+            "covers": [
+              "AC2",
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim is submitted for a fitness or wellness class run at a clinic.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC14",
+            "title": "Excluded claim with a low amount and short membership",
+            "technique": "positive",
+            "covers": [
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim for an excluded cosmetic procedure has an amount of €1.",
+              "The member has been covered for 1 day.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC15",
+            "title": "Excluded claim with a high amount and long membership",
+            "technique": "positive",
+            "covers": [
+              "AC3"
+            ],
+            "preconditions": [
+              "A claim for an excluded cosmetic procedure has an amount of €100,000.",
+              "The member has been covered for 30 years.",
+              "The receipt contains no other treatment item."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to decline_recommended with reason code EXCLUDED."
+          },
+          {
+            "case_id": "TC16",
+            "title": "Receipt with excluded and covered items goes to manual review",
+            "technique": "positive",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "A receipt includes a cosmetic procedure and an item identified as covered."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The claim is routed to manual_review with reason code UNCLEAR."
+          },
+          {
+            "case_id": "TC17",
+            "title": "Covered item alone does not meet the excluded-treatment rule",
+            "technique": "negative",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "A receipt includes an item identified as covered and contains no excluded treatment."
+            ],
+            "steps": [
+              "Submit the claim for assessment."
+            ],
+            "expected_result": "The excluded-treatment rule does not provide a basis to route the claim to decline_recommended with reason code EXCLUDED. The claim's disposition under other rules is not specified by this story."
+          }
+        ]
+      },
+      "parse_info": {
+        "strict_json": true,
+        "fenced": false,
+        "error": null
+      },
+      "schema_issues": [],
+      "schema_valid": true,
+      "n_cases": 17,
+      "usage": {
+        "latency_s": 17.91,
+        "input_tokens": 682,
+        "output_tokens": 3241,
+        "attempts": 1,
+        "model_served": "gpt-6-luna"
+      }
+    },
+    {
+      "story_id": "S09",
+      "story_fingerprints": {
+        "card": "31163f5b0a8f",
+        "ideas": "83c16564c978"
+      },
+      "raw_reply": "{\n  \"story_id\": \"S09\",\n  \"test_cases\": [\n    {\n      \"case_id\": \"TC01\",\n      \"title\": \"Claim just below 1,000\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\n        \"The claim category limit is 1,500.\"\n      ],\n      \"steps\": [\n        \"Submit a claim for 999.99 for review.\"\n      ],\n      \"expected_result\": \"The claim is not routed to manual_review with reason code HIGH_VALUE under AC1. No other routing outcome is asserted.\"\n    },\n    {\n      \"case_id\": \"TC02\",\n      \"title\": \"Claim exactly 1,000\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC2\"],\n      \"preconditions\": [\n        \"The claim category limit is 1,500.\"\n      ],\n      \"steps\": [\n        \"Submit a claim for 1,000 for review.\"\n      ],\n      \"expected_result\": \"The claim is not classified as high value. No other routing outcome is asserted.\"\n    },\n    {\n      \"case_id\": \"TC03\",\n      \"title\": \"Claim just above 1,000 and within category limit\",\n      \"technique\": \"boundary\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\n        \"The claim category limit is 1,001.\"\n      ],\n      \"steps\": [\n        \"Submit a claim for 1,000.01 for review.\"\n      ],\n      \"expected_result\": \"The claim is never recommended for automatic approval and is routed to manual_review with reason code HIGH_VALUE.\"\n    },\n    {\n      \"case_id\": \"TC04\",\n      \"title\": \"Claim above category limit but not above 1,000\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC3\"],\n      \"preconditions\": [\n        \"The claim category limit is 900.\"\n      ],\n      \"steps\": [\n        \"Submit a claim for 900.01 for review.\"\n      ],\n      \"expected_result\": \"The claim is routed with reason code OVER_LIMIT, not HIGH_VALUE.\"\n    },\n    {\n      \"case_id\": \"TC05\",\n      \"title\": \"Claim above both 1,000 and its category limit\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\", \"AC3\"],\n      \"preconditions\": [\n        \"The claim category limit is 1,000.\"\n      ],\n      \"steps\": [\n        \"Submit a claim for 1,000.01 for review.\"\n      ],\n      \"expected_result\": \"The claim is routed with reason code OVER_LIMIT, not HIGH_VALUE, even though it is above 1,000.\"\n    }\n  ]\n}",
+      "parsed": {
+        "story_id": "S09",
+        "test_cases": [
+          {
+            "case_id": "TC01",
+            "title": "Claim just below 1,000",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "The claim category limit is 1,500."
+            ],
+            "steps": [
+              "Submit a claim for 999.99 for review."
+            ],
+            "expected_result": "The claim is not routed to manual_review with reason code HIGH_VALUE under AC1. No other routing outcome is asserted."
+          },
+          {
+            "case_id": "TC02",
+            "title": "Claim exactly 1,000",
+            "technique": "boundary",
+            "covers": [
+              "AC2"
+            ],
+            "preconditions": [
+              "The claim category limit is 1,500."
+            ],
+            "steps": [
+              "Submit a claim for 1,000 for review."
+            ],
+            "expected_result": "The claim is not classified as high value. No other routing outcome is asserted."
+          },
+          {
+            "case_id": "TC03",
+            "title": "Claim just above 1,000 and within category limit",
+            "technique": "boundary",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "The claim category limit is 1,001."
+            ],
+            "steps": [
+              "Submit a claim for 1,000.01 for review."
+            ],
+            "expected_result": "The claim is never recommended for automatic approval and is routed to manual_review with reason code HIGH_VALUE."
+          },
+          {
+            "case_id": "TC04",
+            "title": "Claim above category limit but not above 1,000",
+            "technique": "positive",
+            "covers": [
+              "AC3"
+            ],
+            "preconditions": [
+              "The claim category limit is 900."
+            ],
+            "steps": [
+              "Submit a claim for 900.01 for review."
+            ],
+            "expected_result": "The claim is routed with reason code OVER_LIMIT, not HIGH_VALUE."
+          },
+          {
+            "case_id": "TC05",
+            "title": "Claim above both 1,000 and its category limit",
+            "technique": "positive",
+            "covers": [
+              "AC1",
+              "AC3"
+            ],
+            "preconditions": [
+              "The claim category limit is 1,000."
+            ],
+            "steps": [
+              "Submit a claim for 1,000.01 for review."
+            ],
+            "expected_result": "The claim is routed with reason code OVER_LIMIT, not HIGH_VALUE, even though it is above 1,000."
+          }
+        ]
+      },
+      "parse_info": {
+        "strict_json": true,
+        "fenced": false,
+        "error": null
+      },
+      "schema_issues": [],
+      "schema_valid": true,
+      "n_cases": 5,
+      "usage": {
+        "latency_s": 17.65,
+        "input_tokens": 631,
+        "output_tokens": 3060,
+        "attempts": 1,
+        "model_served": "gpt-6-luna"
+      }
+    },
+    {
+      "story_id": "S10",
+      "story_fingerprints": {
+        "card": "3c5be37985e5",
+        "ideas": "917dacea368b"
+      },
+      "raw_reply": "{\n  \"story_id\": \"S10\",\n  \"test_cases\": [\n    {\n      \"case_id\": \"TC01\",\n      \"title\": \"Appeal by replying to the decision letter\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"The member has received a decision letter declining a claim.\"],\n      \"steps\": [\"The member replies to the decision letter to appeal the declined claim.\"],\n      \"expected_result\": \"The member can appeal the declined claim by replying to the decision letter.\"\n    },\n    {\n      \"case_id\": \"TC02\",\n      \"title\": \"Appeal through the member portal\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC1\"],\n      \"preconditions\": [\"The member has a claim decision declining a claim.\"],\n      \"steps\": [\"The member uses the member portal to appeal the declined claim.\"],\n      \"expected_result\": \"The member can appeal the declined claim through the member portal.\"\n    },\n    {\n      \"case_id\": \"TC03\",\n      \"title\": \"Appeal states why the decision is wrong\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC2\"],\n      \"preconditions\": [\"The member has a declined claim to appeal.\"],\n      \"steps\": [\"The member submits an appeal that states why they think the decision is wrong.\"],\n      \"expected_result\": \"The appeal states why the member thinks the decision is wrong.\"\n    },\n    {\n      \"case_id\": \"TC04\",\n      \"title\": \"Appeal includes a missing referral\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC2\"],\n      \"preconditions\": [\"The member has a declined claim to appeal and a referral missing from the original claim.\"],\n      \"steps\": [\"The member includes the referral in the appeal.\"],\n      \"expected_result\": \"The appeal can include the referral that was missing from the original claim.\"\n    },\n    {\n      \"case_id\": \"TC05\",\n      \"title\": \"Appeal includes a missing pre-authorisation number\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC2\"],\n      \"preconditions\": [\"The member has a declined claim to appeal and a pre-authorisation number missing from the original claim.\"],\n      \"steps\": [\"The member includes the pre-authorisation number in the appeal.\"],\n      \"expected_result\": \"The appeal can include the pre-authorisation number that was missing from the original claim.\"\n    },\n    {\n      \"case_id\": \"TC06\",\n      \"title\": \"Appeal includes a provider description of an accidental injury\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC2\"],\n      \"preconditions\": [\"The member has a declined claim to appeal and a provider's description showing that an injury was accidental.\"],\n      \"steps\": [\"The member includes the provider's description in the appeal.\"],\n      \"expected_result\": \"The appeal can include the provider's description showing that the injury was accidental.\"\n    },\n    {\n      \"case_id\": \"TC07\",\n      \"title\": \"Appeal does not state why the decision is wrong\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC2\"],\n      \"preconditions\": [\"The member has a declined claim to appeal.\"],\n      \"steps\": [\"The member submits an appeal that does not state why they think the decision is wrong.\"],\n      \"expected_result\": \"The appeal does not meet AC2 because it does not state why the member thinks the decision is wrong. The story does not specify what submission outcome must follow.\"\n    },\n    {\n      \"case_id\": \"TC08\",\n      \"title\": \"Appeal reviewed by a senior assessor independent of the original decision\",\n      \"technique\": \"positive\",\n      \"covers\": [\"AC3\"],\n      \"preconditions\": [\"The member has submitted an appeal of a declined claim.\", \"The original decision-maker and the senior claims assessor are different people.\"],\n      \"steps\": [\"Review the assessor assigned to review the appeal.\"],\n      \"expected_result\": \"The appeal is reviewed by a senior claims assessor who was not involved in the original decision.\"\n    },\n    {\n      \"case_id\": \"TC09\",\n      \"title\": \"Original decision-maker does not review the appeal\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC3\"],\n      \"preconditions\": [\"The member has submitted an appeal of a declined claim.\", \"The original decision-maker is a senior claims assessor.\"],\n      \"steps\": [\"Check whether the original decision-maker reviews the appeal.\"],\n      \"expected_result\": \"The original decision-maker does not review the appeal; the appeal must be reviewed by a senior claims assessor who was not involved in the original decision.\"\n    },\n    {\n      \"case_id\": \"TC10\",\n      \"title\": \"Service dissatisfaction is handled as a complaint\",\n      \"technique\": \"negative\",\n      \"covers\": [\"AC4\"],\n      \"preconditions\": [\"The member is dissatisfied with the service and is not disputing a claim decision.\"],\n      \"steps\": [\"The member raises the service dissatisfaction.\"],\n      \"expected_result\": \"The dissatisfaction is handled as a complaint, not as an appeal.\"\n    }\n  ]\n}",
+      "parsed": {
+        "story_id": "S10",
+        "test_cases": [
+          {
+            "case_id": "TC01",
+            "title": "Appeal by replying to the decision letter",
+            "technique": "positive",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "The member has received a decision letter declining a claim."
+            ],
+            "steps": [
+              "The member replies to the decision letter to appeal the declined claim."
+            ],
+            "expected_result": "The member can appeal the declined claim by replying to the decision letter."
+          },
+          {
+            "case_id": "TC02",
+            "title": "Appeal through the member portal",
+            "technique": "positive",
+            "covers": [
+              "AC1"
+            ],
+            "preconditions": [
+              "The member has a claim decision declining a claim."
+            ],
+            "steps": [
+              "The member uses the member portal to appeal the declined claim."
+            ],
+            "expected_result": "The member can appeal the declined claim through the member portal."
+          },
+          {
+            "case_id": "TC03",
+            "title": "Appeal states why the decision is wrong",
+            "technique": "positive",
+            "covers": [
+              "AC2"
+            ],
+            "preconditions": [
+              "The member has a declined claim to appeal."
+            ],
+            "steps": [
+              "The member submits an appeal that states why they think the decision is wrong."
+            ],
+            "expected_result": "The appeal states why the member thinks the decision is wrong."
+          },
+          {
+            "case_id": "TC04",
+            "title": "Appeal includes a missing referral",
+            "technique": "positive",
+            "covers": [
+              "AC2"
+            ],
+            "preconditions": [
+              "The member has a declined claim to appeal and a referral missing from the original claim."
+            ],
+            "steps": [
+              "The member includes the referral in the appeal."
+            ],
+            "expected_result": "The appeal can include the referral that was missing from the original claim."
+          },
+          {
+            "case_id": "TC05",
+            "title": "Appeal includes a missing pre-authorisation number",
+            "technique": "positive",
+            "covers": [
+              "AC2"
+            ],
+            "preconditions": [
+              "The member has a declined claim to appeal and a pre-authorisation number missing from the original claim."
+            ],
+            "steps": [
+              "The member includes the pre-authorisation number in the appeal."
+            ],
+            "expected_result": "The appeal can include the pre-authorisation number that was missing from the original claim."
+          },
+          {
+            "case_id": "TC06",
+            "title": "Appeal includes a provider description of an accidental injury",
+            "technique": "positive",
+            "covers": [
+              "AC2"
+            ],
+            "preconditions": [
+              "The member has a declined claim to appeal and a provider's description showing that an injury was accidental."
+            ],
+            "steps": [
+              "The member includes the provider's description in the appeal."
+            ],
+            "expected_result": "The appeal can include the provider's description showing that the injury was accidental."
+          },
+          {
+            "case_id": "TC07",
+            "title": "Appeal does not state why the decision is wrong",
+            "technique": "negative",
+            "covers": [
+              "AC2"
+            ],
+            "preconditions": [
+              "The member has a declined claim to appeal."
+            ],
+            "steps": [
+              "The member submits an appeal that does not state why they think the decision is wrong."
+            ],
+            "expected_result": "The appeal does not meet AC2 because it does not state why the member thinks the decision is wrong. The story does not specify what submission outcome must follow."
+          },
+          {
+            "case_id": "TC08",
+            "title": "Appeal reviewed by a senior assessor independent of the original decision",
+            "technique": "positive",
+            "covers": [
+              "AC3"
+            ],
+            "preconditions": [
+              "The member has submitted an appeal of a declined claim.",
+              "The original decision-maker and the senior claims assessor are different people."
+            ],
+            "steps": [
+              "Review the assessor assigned to review the appeal."
+            ],
+            "expected_result": "The appeal is reviewed by a senior claims assessor who was not involved in the original decision."
+          },
+          {
+            "case_id": "TC09",
+            "title": "Original decision-maker does not review the appeal",
+            "technique": "negative",
+            "covers": [
+              "AC3"
+            ],
+            "preconditions": [
+              "The member has submitted an appeal of a declined claim.",
+              "The original decision-maker is a senior claims assessor."
+            ],
+            "steps": [
+              "Check whether the original decision-maker reviews the appeal."
+            ],
+            "expected_result": "The original decision-maker does not review the appeal; the appeal must be reviewed by a senior claims assessor who was not involved in the original decision."
+          },
+          {
+            "case_id": "TC10",
+            "title": "Service dissatisfaction is handled as a complaint",
+            "technique": "negative",
+            "covers": [
+              "AC4"
+            ],
+            "preconditions": [
+              "The member is dissatisfied with the service and is not disputing a claim decision."
+            ],
+            "steps": [
+              "The member raises the service dissatisfaction."
+            ],
+            "expected_result": "The dissatisfaction is handled as a complaint, not as an appeal."
+          }
+        ]
+      },
+      "parse_info": {
+        "strict_json": true,
+        "fenced": false,
+        "error": null
+      },
+      "schema_issues": [],
+      "schema_valid": true,
+      "n_cases": 10,
+      "usage": {
+        "latency_s": 11.16,
+        "input_tokens": 662,
+        "output_tokens": 2107,
+        "attempts": 1,
+        "model_served": "gpt-6-luna"
+      }
+    }
+  ]
+}
